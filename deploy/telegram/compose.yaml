@@ -1,0 +1,15 @@
+services:
+  telegram:
+    image: ${WEB_IMAGE:?Ange en publicerad webbimage med Telegram-stöd}
+    platform: linux/amd64
+    command: ["--telegram-schedule"]
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Ange botens token}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:?Ange privat chatt-ID}
+      JOBBKOMPASSEN_SVENSKA_SPEL_CACHE: /app/svenska-spel
+    volumes:
+      - svenska_spel_assessments:/app/svenska-spel
+
+volumes:
+  svenska_spel_assessments:

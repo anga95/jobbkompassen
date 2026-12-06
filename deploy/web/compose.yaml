@@ -1,0 +1,27 @@
+services:
+  web:
+    image: ${WEB_IMAGE:?Ange WEB_IMAGE}
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      DB_URL: ${DB_URL:?Ange DB_URL}
+      DB_USER: ${DB_USER:-jobbkompassen}
+      DB_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD}
+      JOBBKOMPASSEN_CHATGPT_CALLBACK: http://127.0.0.1:${WEB_PORT:-8088}/auth/callback
+      JOBBKOMPASSEN_CHATGPT_REGISTRATION: /app/chatgpt/registration.properties
+      JOB_MAIL_CLIENT_ID: ${JOB_MAIL_CLIENT_ID:-}
+      JOB_MAIL_STRATA_URL: ${JOB_MAIL_STRATA_URL:-}
+      JOB_MAIL_STATE_DIR: /app/chatgpt/job-mail
+    volumes:
+      - chatgpt_registration:/app/chatgpt
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8088}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 3
+
+volumes:
+  chatgpt_registration:

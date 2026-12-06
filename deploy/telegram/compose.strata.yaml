@@ -1,0 +1,15 @@
+services:
+  telegram:
+    network_mode: host
+    environment:
+      TELEGRAM_SETTINGS_URL: http://127.0.0.1:${WEB_PORT:-8088}/api/automation-settings/telegram
+      STRATA_URL: ${STRATA_URL:?Ange Stratas lokala /v1-adress}
+      STRATA_JOB_PREFERENCES: ${STRATA_JOB_PREFERENCES:?Ange jobbpreferenser}
+      STRATA_WINDOWS_SSH: ${STRATA_WINDOWS_SSH:?Ange Windows SSH-mål}
+      STRATA_WAKE_BROADCAST: ${STRATA_WAKE_BROADCAST:?Ange nätets broadcast-adress}
+      STRATA_WAKE_MAC: ${STRATA_WAKE_MAC:?Ange AI-datorns MAC-adress}
+    volumes:
+      - type: bind
+        source: ${STRATA_SSH_DIR:?Ange NAS-mappen med den begränsade SSH-nyckeln}
+        target: /run/strata-ssh
+        read_only: true

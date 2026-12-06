@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: jobbkompassen
+      POSTGRES_USER: jobbkompassen
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Ange DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - job_applications_dev:/var/lib/postgresql/data
+
+volumes:
+  job_applications_dev:
